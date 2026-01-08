@@ -371,11 +371,12 @@ static rt_err_t ppp_device_open(struct rt_device *device, rt_uint16_t oflag)
         goto __exit;
     }
     LOG_D("pppapi_pppos_create has created a protocol control block.");
-    ppp_netdev_add(&ppp_device->pppif);
-
+    
     /* set netif name */
     ppp_device->pppif.name[0] = ppp_device->parent.parent.name[0];
     ppp_device->pppif.name[1] = ppp_device->parent.parent.name[1];
+
+    ppp_netdev_add(&ppp_device->pppif);
 
     if (result != RT_EOK)
     {
