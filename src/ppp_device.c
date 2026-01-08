@@ -378,14 +378,6 @@ static rt_err_t ppp_device_open(struct rt_device *device, rt_uint16_t oflag)
 
     ppp_netdev_add(&ppp_device->pppif);
 
-    if (result != RT_EOK)
-    {
-        LOG_E("pppapi_set_default execute failed.");
-        result = -RT_ERROR;
-        goto __exit;
-    }
-    LOG_D("pppapi_set_default has set a default route.");
-
     /* dns */
     ppp_set_usepeerdns(ppp_device->pcb, 1);
     LOG_D("ppp_set_usepeerdns has set a dns number.");
